@@ -1,3 +1,4 @@
+//pantillas para el manejo de http 
 package com.example.tienda.controller;
 
 import com.example.tienda.entity.Producto;
@@ -6,16 +7,20 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+//anotaciones de las clases, Controller con vistas html 
+//RequestMapping definicon de la ruta principal 
 @Controller
 @RequestMapping("/productos")
 public class ProductoController {
 
+    //dependencias 
     private final ProductoService service;
 
     public ProductoController(ProductoService service) {
         this.service = service;
     }
 
+    //peticiones get desde /productos 
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("lista", service.findAll());
@@ -40,6 +45,8 @@ public class ProductoController {
         return "layout";
     }*/
 
+
+    //peticiones post desde productos 
     @PostMapping("/guardar")
     public String guardar(@ModelAttribute Producto producto) {
         service.save(producto);

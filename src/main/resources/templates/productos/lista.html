@@ -3,6 +3,8 @@
 
 <body>
 
+<!-- estructura que se visualiza en el layout con nombre contenidoLista -->    
+
 <div th:fragment="contenidoLista">
 
     <div class="card">
@@ -24,6 +26,9 @@
                 </thead>
 
                 <tbody>
+
+                <!-- lista de todos los productos desde el backen con variable p -->
+
                 <tr th:each="p : ${lista}">
                     <td th:text="${p.id_producto}"></td>
                     <td th:text="${p.nombre}"></td>

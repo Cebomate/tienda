@@ -3,6 +3,8 @@
 
 <body>
 
+<!-- fragmento de html para llamar al layout con el formulario contenidoNuevo -->
+
 <div th:fragment="contenidoNuevo">
 
     <div class="card">
@@ -12,9 +14,15 @@
 
         <div class="card-body">
 
+            <!-- se llama al objeto producto y se pasa por th:object -->
+
             <form th:action="@{/productos/guardar}" th:object="${producto}" method="post">
 
                 <input type="hidden" th:field="*{id_producto}">
+
+                <!-- lamada de los parametros en entity Productos para agregar nuevos productos
+                    th:field 
+                -->
 
                 <div class="mb-3">
                     <label class="form-label">Nombre:</label>

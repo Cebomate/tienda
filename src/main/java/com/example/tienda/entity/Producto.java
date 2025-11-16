@@ -2,16 +2,23 @@ package com.example.tienda.entity;
 
 import jakarta.persistence.*;
 
+// se declara la clase producto, Entity entidad persistente, Table nombre de la tabla
+// en la base de datos 
 @Entity
 @Table(name = "productos")
 public class Producto {
 
+    //id Id definicion de la primary key 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    //clave primaria de la tabla 
     private Integer id_producto;
 
+    //variables de los campos simples de la tabla (nombre,descripcion,precio,stock, creado_por)
     private String nombre;
 
+    //forzar el tipo de dato a texto con Colummn
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
